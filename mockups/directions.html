@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kal Media: landing page directions (rough)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e9e8e4;
+    color: #1b1b1b;
+    font: 15px/1.5 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .wrap { width: min(1200px, calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0 5rem; }
+  .intro h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  .intro p { margin: 0; color: #5a5a5a; max-width: 46rem; }
+  section { margin-top: 3.5rem; }
+  section header { display: flex; gap: 1rem; align-items: baseline; margin-bottom: .9rem; }
+  section header b { font-size: 1.05rem; }
+  section header span { color: #666; }
+  .frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    container-type: inline-size;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 12px 40px rgba(0,0,0,.12);
+  }
+
+  /* ───────── A · Type as architecture ───────── */
+  .a { background: #ece8de; color: #111; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .a .bar {
+    position: absolute; top: 2.4cqw; left: 2.6cqw; right: 2.6cqw;
+    display: flex; justify-content: space-between; font-size: 1.15cqw; font-weight: 500;
+  }
+  .a .making { position: absolute; left: 2.6cqw; top: 14cqw; }
+  .a .making small { display: block; font-size: 1.2cqw; margin-bottom: .6cqw; color: #555; }
+  .a .cycle { position: relative; height: 6.4cqw; width: 40cqw; }
+  .a .cycle span {
+    position: absolute; left: 0; top: 0;
+    font-size: 5.6cqw; font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
+    background: #d6ff1f; padding: 0 .9cqw;
+    opacity: 0; animation: cycle 6s infinite;
+  }
+  .a .cycle span:nth-child(2) { animation-delay: 2s; }
+  .a .cycle span:nth-child(3) { animation-delay: 4s; }
+  @keyframes cycle { 0%, 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
+  .a .mail { position: absolute; right: 2.6cqw; top: 14cqw; text-align: right; font-size: 1.3cqw; }
+  .a .mail a { color: inherit; border-bottom: .15cqw solid; text-decoration: none; }
+  .a .giant {
+    position: absolute; left: -1.2cqw; bottom: -4.6cqw;
+    margin: 0; white-space: nowrap;
+    font-size: 21cqw; font-weight: 900; line-height: .8; letter-spacing: -.055em;
+  }
+
+  /* ───────── B · Proof sheet ───────── */
+  .b { background: #f3f0e9; }
+  .b svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .b .mono { font-family: "SF Mono", Menlo, "Courier New", monospace; }
+  .b .sans { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+  /* ───────── C · Viewfinder ───────── */
+  .c {
+    background: radial-gradient(120% 90% at 60% 55%, #2a2c2b 0%, #121313 55%, #070707 100%);
+    color: #f1f1ee; font-family: "SF Mono", Menlo, "Courier New", monospace; cursor: crosshair;
+  }
+  .c .letterbox { position: absolute; left: 0; right: 0; height: 10.35cqw; background: rgba(0,0,0,.55); }
+  .c .letterbox.top { top: 0; border-bottom: .1cqw dashed rgba(255,255,255,.35); }
+  .c .letterbox.bot { bottom: 0; border-top: .1cqw dashed rgba(255,255,255,.35); }
+  .c .ratio { position: absolute; right: 3cqw; top: 10.9cqw; font-size: .9cqw; opacity: .55; }
+  .c .corner { position: absolute; width: 4cqw; height: 4cqw; border: .22cqw solid rgba(255,255,255,.85); }
+  .c .tl { top: 3cqw; left: 3cqw; border-right: 0; border-bottom: 0; }
+  .c .tr { top: 3cqw; right: 3cqw; border-left: 0; border-bottom: 0; }
+  .c .bl { bottom: 3cqw; left: 3cqw; border-right: 0; border-top: 0; }
+  .c .br { bottom: 3cqw; right: 3cqw; border-left: 0; border-top: 0; }
+  .c .hud { position: absolute; font-size: 1.15cqw; letter-spacing: .04em; }
+  .c .hud.tl-t { top: 4cqw; left: 8cqw; display: flex; gap: 1.6cqw; align-items: center; }
+  .c .hud.tr-t { top: 4cqw; right: 8cqw; opacity: .8; }
+  .c .hud.bl-t { bottom: 4cqw; left: 8cqw; }
+  .c .hud.br-t { bottom: 4cqw; right: 8cqw; text-align: right; opacity: .8; }
+  .c .rec i {
+    display: inline-block; width: 1cqw; height: 1cqw; border-radius: 50%;
+    background: #ff3b30; margin-right: .6cqw; vertical-align: -.1cqw;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .c .title {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    margin: 0; white-space: nowrap;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 10cqw; font-weight: 800; letter-spacing: -.02em;
+    animation: pull 5s ease-in-out infinite;
+  }
+  @keyframes pull {
+    0%   { filter: blur(1.4cqw); opacity: .55; }
+    35%  { filter: blur(0); opacity: 1; }
+    85%  { filter: blur(0); opacity: 1; }
+    100% { filter: blur(1.4cqw); opacity: .55; }
+  }
+  .c .sub {
+    position: absolute; left: 50%; top: 61%; transform: translateX(-50%);
+    font-size: 1.3cqw; letter-spacing: .3em; opacity: .7; white-space: nowrap;
+  }
+  .c .focus {
+    position: absolute; width: 11cqw; height: 7cqw; left: 50%; top: 50%;
+    transform: translate(-50%, -50%); pointer-events: none;
+    transition: left 120ms ease-out, top 120ms ease-out;
+  }
+  .c .focus {
+    --g: #8dff6a; --t: .22cqw; --l: 1.8cqw;
+    background:
+      linear-gradient(var(--g) 0 0) top left / var(--l) var(--t),
+      linear-gradient(var(--g) 0 0) top left / var(--t) var(--l),
+      linear-gradient(var(--g) 0 0) top right / var(--l) var(--t),
+      linear-gradient(var(--g) 0 0) top right / var(--t) var(--l),
+      linear-gradient(var(--g) 0 0) bottom left / var(--l) var(--t),
+      linear-gradient(var(--g) 0 0) bottom left / var(--t) var(--l),
+      linear-gradient(var(--g) 0 0) bottom right / var(--l) var(--t),
+      linear-gradient(var(--g) 0 0) bottom right / var(--t) var(--l);
+    background-repeat: no-repeat;
+  }
+  .c .cross { position: absolute; left: 50%; top: 50%; width: 1.6cqw; height: 1.6cqw; transform: translate(-50%,-50%); opacity: .5; }
+  .c .cross::before, .c .cross::after { content: ""; position: absolute; background: #fff; }
+  .c .cross::before { left: 50%; top: 0; bottom: 0; width: .1cqw; }
+  .c .cross::after { top: 50%; left: 0; right: 0; height: .1cqw; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .a .cycle span { animation: none; }
+    .a .cycle span:first-child { opacity: 1; }
+    .c .title, .c .rec i { animation: none; }
+    .c .focus { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <h1>Kal Media: three landing page directions</h1>
+    <p>Rough wireframes of the first screen only. Placeholder copy and grey boxes stand in for real work.
+       Judge the idea and the feel, not the details.</p>
+  </div>
+
+  <!-- A -->
+  <section>
+    <header><b>A · Type as architecture</b><span>The name is the layout. No images. One acid accent.</span></header>
+    <div class="frame a">
+      <div class="bar"><span>Kal Media</span><span>Design, photography &amp; film</span><span>New site in progress</span></div>
+      <div class="making">
+        <small>Currently making</small>
+        <div class="cycle"><span>Design</span><span>Photography</span><span>Film</span></div>
+      </div>
+      <div class="mail">Say hello<br><a href="#">hello@yourdomain.com</a></div>
+      <h2 class="giant">KAL MEDIA</h2>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section>
+    <header><b>B · The proof sheet</b><span>A printer's proof meets a contact sheet. Every mark sits on the grid.</span></header>
+    <div class="frame b">
+      <svg viewBox="0 0 1600 1000" role="img" aria-label="Proof sheet wireframe">
+        <defs>
+          <g id="reg">
+            <circle r="15" fill="none" stroke="#111" stroke-width="1.5"/>
+            <circle r="6" fill="#111"/>
+            <line x1="-24" y1="0" x2="24" y2="0" stroke="#111" stroke-width="1.5"/>
+            <line x1="0" y1="-24" x2="0" y2="24" stroke="#111" stroke-width="1.5"/>
+          </g>
+          <g id="ph">
+            <rect width="413" height="300" fill="#dcd8ce"/>
+            <line x1="0" y1="0" x2="413" y2="300" stroke="#c4bfb3" stroke-width="1.5"/>
+            <line x1="413" y1="0" x2="0" y2="300" stroke="#c4bfb3" stroke-width="1.5"/>
+          </g>
+        </defs>
+
+        <!-- crop marks -->
+        <g stroke="#111" stroke-width="1.5">
+          <line x1="30" y1="90" x2="82" y2="90"/><line x1="100" y1="20" x2="100" y2="72"/>
+          <line x1="1518" y1="90" x2="1570" y2="90"/><line x1="1500" y1="20" x2="1500" y2="72"/>
+          <line x1="30" y1="910" x2="82" y2="910"/><line x1="100" y1="928" x2="100" y2="980"/>
+          <line x1="1518" y1="910" x2="1570" y2="910"/><line x1="1500" y1="928" x2="1500" y2="980"/>
+        </g>
+        <!-- registration targets -->
+        <use href="#reg" x="800" y="45"/><use href="#reg" x="800" y="955"/>
+        <use href="#reg" x="48" y="500"/><use href="#reg" x="1552" y="500"/>
+
+        <!-- film edge codes -->
+        <text class="mono" x="140" y="128" font-size="15" fill="#6d675c" letter-spacing="2">KAL 400  ▸ 01   ▸ 01A   ▸ 02   ▸ 02A   ▸ 03   ▸ 03A   ▸ 04   ▸ 04A   ▸ 05   ▸ 05A   ▸ 06</text>
+
+        <!-- contact sheet -->
+        <rect x="140" y="148" width="413" height="300" fill="#141414"/>
+        <text class="sans" x="170" y="330" font-size="92" font-weight="800" fill="#f3f0e9" letter-spacing="-3">KAL</text>
+        <text class="sans" x="170" y="418" font-size="92" font-weight="800" fill="#f3f0e9" letter-spacing="-3">MEDIA</text>
+        <use href="#ph" x="593" y="148"/>
+        <use href="#ph" x="1047" y="148"/>
+        <use href="#ph" x="140" y="520"/>
+        <use href="#ph" x="593" y="520"/>
+        <rect x="1047" y="520" width="413" height="300" fill="none" stroke="#111" stroke-width="1.5"/>
+        <text class="sans" x="1077" y="625" font-size="30" font-weight="700" fill="#111">Get in touch</text>
+        <text class="mono" x="1077" y="668" font-size="18" fill="#111">hello@yourdomain.com</text>
+        <text class="mono" x="1077" y="700" font-size="18" fill="#111">@kalmedia</text>
+
+        <!-- frame captions -->
+        <g class="mono" font-size="14" fill="#6d675c">
+          <text x="140" y="472">01 · Kal Media</text>
+          <text x="593" y="472">02 · Design</text>
+          <text x="1047" y="472">03 · Photography</text>
+          <text x="140" y="844">04 · Film</text>
+          <text x="593" y="844">05 · Next</text>
+          <text x="1047" y="844">06 · Contact</text>
+        </g>
+
+        <!-- grease-pencil select + proof stamp -->
+        <ellipse cx="800" cy="670" rx="250" ry="185" fill="none" stroke="#e0362c" stroke-width="5" transform="rotate(-4 800 670)" opacity=".9"/>
+        <g transform="rotate(-7 1150 300)">
+          <rect x="935" y="250" width="430" height="100" fill="none" stroke="#e0362c" stroke-width="5"/>
+          <text class="sans" x="1150" y="318" font-size="52" font-weight="800" fill="#e0362c" text-anchor="middle" letter-spacing="2">COMING SOON</text>
+        </g>
+
+        <!-- colour bar -->
+        <g>
+          <rect x="1092" y="868" width="24" height="24" fill="#00a0e3"/>
+          <rect x="1116" y="868" width="24" height="24" fill="#00a0e3" opacity=".6"/>
+          <rect x="1140" y="868" width="24" height="24" fill="#00a0e3" opacity=".3"/>
+          <rect x="1176" y="868" width="24" height="24" fill="#e5007e"/>
+          <rect x="1200" y="868" width="24" height="24" fill="#e5007e" opacity=".6"/>
+          <rect x="1224" y="868" width="24" height="24" fill="#e5007e" opacity=".3"/>
+          <rect x="1260" y="868" width="24" height="24" fill="#ffe600"/>
+          <rect x="1284" y="868" width="24" height="24" fill="#ffe600" opacity=".6"/>
+          <rect x="1308" y="868" width="24" height="24" fill="#ffe600" opacity=".3"/>
+          <rect x="1344" y="868" width="24" height="24" fill="#111"/>
+          <rect x="1368" y="868" width="24" height="24" fill="#111" opacity=".6"/>
+          <rect x="1392" y="868" width="24" height="24" fill="#111" opacity=".3"/>
+          <rect x="1416" y="868" width="24" height="24" fill="#111" opacity=".1"/>
+        </g>
+        <text class="mono" x="140" y="886" font-size="14" fill="#6d675c">Proof 01 · Kal Media landing · design, photography &amp; film</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section>
+    <header><b>C · Viewfinder</b><span>The screen is a camera monitor. Move your cursor over it: the focus box follows.</span></header>
+    <div class="frame c" id="vf">
+      <div class="letterbox top"></div><div class="letterbox bot"></div>
+      <div class="ratio">2.39:1</div>
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="hud tl-t"><span class="rec"><i></i>REC</span><span id="tc">00:00:00:00</span></div>
+      <div class="hud tr-t">4K · 24p · ISO 800 · f/2.8 · 1/48</div>
+      <div class="hud bl-t">Kal Media · design / photo / film</div>
+      <div class="hud br-t">Coming soon · hello@yourdomain.com</div>
+      <div class="cross"></div>
+      <h2 class="title">KAL MEDIA</h2>
+      <div class="sub">NEW WEBSITE ROLLING SOON</div>
+      <div class="focus" id="focus"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // C: running timecode (24fps) and cursor-following focus box
+  (function () {
+    const tc = document.getElementById('tc');
+    const vf = document.getElementById('vf');
+    const focus = document.getElementById('focus');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = performance.now();
+    const pad = n => String(n).padStart(2, '0');
+    function tick(now) {
+      const f = Math.floor((now - start) / (1000 / 24));
+      tc.textContent = [Math.floor(f / 86400), Math.floor(f / 1440) % 60, Math.floor(f / 24) % 60, f % 24].map(pad).join(':');
+      requestAnimationFrame(tick);
+    }
+    if (!reduce) requestAnimationFrame(tick);
+    vf.addEventListener('pointermove', e => {
+      const r = vf.getBoundingClientRect();
+      focus.style.left = (e.clientX - r.left) + 'px';
+      focus.style.top = (e.clientY - r.top) + 'px';
+    });
+    vf.addEventListener('pointerleave', () => { focus.style.left = '50%'; focus.style.top = '50%'; });
+  })();
+</script>
+</body>
+</html>
