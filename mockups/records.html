@@ -143,8 +143,8 @@
 <footer class="mono"><span>© Kal Media 2026 · contact@kalmedia.uk</span><span>IG · kal.media</span></footer>
 
 <script>
-const P = (id, n = 6) => Array.from({ length: n }, (_, k) => `img/${id}/${k + 1}.jpg`);
-const F = id => [1, 2, 3].map(k => `img/${id}/film${k}.jpg`);
+const P = (id, n = 6) => Array.from({ length: n }, (_, k) => `../assets/shoots/${id}/${k + 1}.jpg`);
+const F = id => [1, 2, 3].map(k => `../assets/shoots/${id}/film${k}.jpg`);
 const records = [
   { id:'akuma',  no:'001', title:'Akuma',       year:2026, car:'White Skyline',   c:'#f08a3c', ink:'#1b1209', lab:'#f08a3c', labInk:'#1b1209', f:'Futura, sans-serif',          a:P('akuma'),  b:F('akuma'),  text:'Golden hour on the coast.' },
   { id:'supra',  no:'002', title:'Trio Supra',  year:2026, car:'Three GR Supras', c:'#c8261d', ink:'#fff6e8', lab:'#f5c400', labInk:'#1a1a1a', f:'"Helvetica Neue", sans-serif', a:P('supra'),  b:[],          text:'Red, blue and yellow at sunset.' },
